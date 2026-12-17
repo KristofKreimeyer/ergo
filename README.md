@@ -24,7 +24,7 @@ Weitere Benutzer legt die Chefin unter „Benutzer“ an. Tests: `npm test`, Typ
 Mit Beispieldaten (alle Namen erfunden), die jeweils auf die aktuelle Woche gelegt werden:
 
 1. Datenbank starten: `docker compose up -d` (oder eine eigene Postgres und `DATABASE_URL` anpassen)
-2. `.env.local` aus `.env.example` anlegen (`DATABASE_URL`, `SESSION_SECRET`)
+2. `cp .env.example .env.local` und darin `SESSION_SECRET=` eintragen (mindestens 32 beliebige Zeichen, z. B. `demo-geheimnis-demo-geheimnis-1234`). `DATABASE_URL` passt schon zur `docker-compose.yml` (Benutzer, Passwort und Datenbank `ergo`, Port 5432).
 3. `npm install && npm run db:migrate && npm run db:seed-demo`
 4. `npm run dev` und `http://localhost:3000` öffnen
 
