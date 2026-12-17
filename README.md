@@ -18,3 +18,15 @@ Weitere Benutzer legt die Chefin unter „Benutzer“ an. Tests: `npm test`, Typ
 
 - Schritt 2: Login, Rollen (Mitarbeiter/in, Chefin), Benutzerverwaltung.
 - Schritt 3: Kalender (Woche/Tag, am Handy als Liste), Termine anlegen/ändern/löschen, Haken „Bericht geschrieben“, Liste „Berichte offen“, Personenfilter für die Chefin.
+
+## Demo vorführen
+
+Mit Beispieldaten (alle Namen erfunden), die jeweils auf die aktuelle Woche gelegt werden:
+
+1. Datenbank starten: `docker compose up -d` (oder eine eigene Postgres und `DATABASE_URL` anpassen)
+2. `.env.local` aus `.env.example` anlegen (`DATABASE_URL`, `SESSION_SECRET`)
+3. `npm install && npm run db:migrate && npm run db:seed-demo`
+4. `npm run dev` und `http://localhost:3000` öffnen
+
+Logins (Passwort jeweils `demo-passwort-1`): `chefin@demo.example`, `anna@demo.example`, `ben@demo.example`, `clara@demo.example`.
+Mehrfaches Ausführen von `db:seed-demo` legt die Termine erneut an; für einen frischen Stand die Datenbank zurücksetzen (`docker compose down -v`).
