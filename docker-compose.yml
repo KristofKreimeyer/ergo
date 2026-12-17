@@ -1,0 +1,14 @@
+# Lokale Postgres-Datenbank für Entwicklung und Demo: `docker compose up -d`
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ergo
+      POSTGRES_PASSWORD: ergo
+      POSTGRES_DB: ergo
+    ports:
+      - "5432:5432"
+    volumes:
+      - ergo-db:/var/lib/postgresql/data
+volumes:
+  ergo-db:
